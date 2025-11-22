@@ -4,6 +4,8 @@ import uuid
 import httpx
 import os
 from dotenv import load_dotenv
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
@@ -11,6 +13,16 @@ app = FastAPI()
 
 # Your n8n webhook URL from environment variable
 N8N_WEBHOOK_URL = os.getenv("N8N_WEBHOOK_URL")
+
+# Enable CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],   # Allow all for testing. Replace with Lovable domain later.
+    allow_credentials=True,
+    allow_methods=["*"],   # Allow POST + OPTIONS
+    allow_headers=["*"],   # Allow JSON headers
+)
+
 
 # Index Route
 @app.get("/")
